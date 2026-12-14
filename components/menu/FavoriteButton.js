@@ -2,8 +2,9 @@ import { useState } from 'react'
 import clsx from 'clsx'
 import HeartIcon from '../../ui/HeartIcon'
 import { useFavorites } from '../../context/FavoritesContext'
+import { trackDishLike } from '../../utils/analytics'
 
-const FavoriteButton = ({ id, title, stroke = '#E0E0E0', className = '' }) => {
+const FavoriteButton = ({ id, title, likeData, stroke = '#E0E0E0', className = '' }) => {
   const { isFavorite, toggleFavorite } = useFavorites()
   const active = isFavorite(id)
   // set only by the user's own like, so stored favorites don't burst on load or when the favorites panel opens
@@ -18,6 +19,7 @@ const FavoriteButton = ({ id, title, stroke = '#E0E0E0', className = '' }) => {
         // the dish card around it opens the dish dialog on click
         event.stopPropagation()
         setIsBursting(!active)
+        if (!active) trackDishLike({ id, title, ...likeData })
         toggleFavorite(id)
       }}
       aria-pressed={active}

@@ -35,7 +35,7 @@ export const DishTags = ({ isVegan, spicy }) => (
   </div>
 )
 
-const DishImage = ({ id, title, url, onSelectImage }) => {
+const DishImage = ({ id, title, url, likeData, onSelectImage }) => {
   const image = (
     <Image
       src={thumbnail(url)}
@@ -61,7 +61,7 @@ const DishImage = ({ id, title, url, onSelectImage }) => {
           </button>
           )
         : <div className='overflow-hidden rounded-lg'>{image}</div>}
-      <FavoriteButton id={id} title={title} className='absolute right-1.5 top-1.5' />
+      <FavoriteButton id={id} title={title} likeData={likeData} className='absolute right-1.5 top-1.5' />
     </div>
   )
 }
@@ -75,6 +75,8 @@ const Dish = ({
   isVegan,
   spicy,
   image,
+  // where the dish sits in the carta (section, group, position), reported with its likes
+  placement,
   onSelectImage,
   // FavoritesPanel wraps each dish in its own animated <li>, so there it renders as a div
   as: Tag = 'li'
@@ -84,6 +86,7 @@ const Dish = ({
   const hasFooter = price || hasTags
 
   const isClickable = Boolean(imageUrl && onSelectImage)
+  const likeData = { ...placement, price, isVegan, spicy, hasImage: Boolean(imageUrl) }
 
   return (
     <Tag
@@ -110,8 +113,8 @@ const Dish = ({
           : null}
       </div>
       {imageUrl
-        ? <DishImage id={id} title={title} url={imageUrl} onSelectImage={onSelectImage} />
-        : <FavoriteButton id={id} title={title} stroke='#151B14' className='absolute right-4 top-4 sm:right-5 sm:top-5' />}
+        ? <DishImage id={id} title={title} url={imageUrl} likeData={likeData} onSelectImage={onSelectImage} />
+        : <FavoriteButton id={id} title={title} likeData={likeData} stroke='#151B14' className='absolute right-4 top-4 sm:right-5 sm:top-5' />}
     </Tag>
   )
 }
