@@ -11,3 +11,21 @@ export const META = {
   address: { streetAddress: 'Av. Borgoño 15480', addressLocality: 'Reñaca', addressRegion: 'Valparaíso', addressCountry: 'CL' },
   url: 'https://www.bloomnikkeibar.cl'
 }
+
+export const PAGE_META = {
+  '/carta': {
+    title: 'Bloom Nikkei Bar | Carta',
+    description: 'Carta de Bloom Nikkei Bar en Reñaca: izakaya, makis, sashimi, postres y coctelería de autor. Revisa platos y precios.'
+  },
+  '/ubicacion': {
+    title: 'Bloom Nikkei Bar | Ubicación',
+    description: 'Encuentra Bloom Nikkei Bar en Av. Borgoño 15480, Reñaca, Viña del Mar.'
+  },
+  '/contacto': {
+    title: 'Bloom Nikkei Bar | Contacto',
+    description: 'Ponte en contacto con Bloom Nikkei Bar en Reñaca, Viña del Mar: llámanos o escríbenos.'
+  },
+  '/rewards': {
+    title: 'Bloom Nikkei Bar | Rewards'
+  }
+}

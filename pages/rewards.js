@@ -1,4 +1,3 @@
-import Head from 'next/head'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import cmsApi from '../contentful/api-sdk'
@@ -7,9 +6,6 @@ import snarkdown from 'snarkdown'
 const PromotionPage = ({ promotionPosts }) => {
   return (
     <>
-      <Head>
-        <title>Bloom Nikkei Bar | Rewards</title>
-      </Head>
       <Navbar navbarButton={promotionPosts.navbarButton} />
 
       <section data-scroll-section className='relative flex flex-col bg-bloom-darkGreen-100 pt-[150px] sm:pt-[210px] md:pt-[250px] px-5 sm:px-10 md:px-14 text-bloom-softGray-100 pb-10 sm:pb-16 md:pb-20'>
