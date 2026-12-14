@@ -30,7 +30,8 @@ const Menu = ({ menuData, categoryNav, footer }) => {
           <MenuComponent menu={menuData} />
         </div>
       </div>
-      <Promotion promotionSection={menuData?.promotion} />
+      {/* the promotion entry can be linked but still empty in Contentful: next/image needs a src */}
+      {menuData?.promotion?.image?.url && <Promotion promotionSection={menuData.promotion} />}
       <Footer footer={footer} />
     </>
   )
