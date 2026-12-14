@@ -75,7 +75,8 @@ module.exports = {
             100: '#FCCFB0'
           },
           silver: {
-            100: '#D9D9D9'
+            100: '#D9D9D9',
+            200: '#C5C6C6'
           },
           black: {
             100: '#141414'

@@ -3,6 +3,7 @@ import Heading from './menu/Heading'
 import Dish from './menu/Dish'
 import CardImage from './menu/CardImage'
 import CardOutlined from './menu/CardOutlined'
+import { SectionInfo } from './menu/SectionInfo'
 import Divider from './menu/Divider'
 import FlowerIconSpacer from '../ui/FlowerIconSpacer'
 import DishDialog from './DishDialog'
@@ -30,6 +31,9 @@ const Menu = ({ menu }) => {
                 <div id={category.title ? getAnchorId(category) : undefined} className='h-fit anchor'>
                   {(category.title || category.subtitle) && (
                     <Heading title={category.title} subtitle={category.subtitle} image={category.sectionImage} />
+                  )}
+                  {category.sectionInfo && (
+                    <SectionInfo content={category.sectionInfo} />
                   )}
                   <ul className='flex flex-col gap-3'>
                     {category.dishes?.map((dish) => (
