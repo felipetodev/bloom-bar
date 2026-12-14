@@ -6,7 +6,7 @@ const clpFormatter = new Intl.NumberFormat('es-CL', {
 
 // Accepts what Contentful may send ('16000', '16.000', '16,000', '$16.000', '$ 16,000', 'CLP 16000', 16000)
 // and returns a number, or null when the value is not an unambiguous price.
-const parsePrice = (raw) => {
+export const parsePrice = (raw) => {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null
   if (typeof raw !== 'string') return null
 

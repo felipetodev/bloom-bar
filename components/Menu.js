@@ -14,6 +14,9 @@ const Menu = ({ menu }) => {
   const [selectedDish, setSelectedDish] = useState(null)
 
   const categories = menu?.menuCategories
+  // per category index: a section belongs to the last divider above it
+  const groups = []
+  categories?.forEach((category, idx) => { groups[idx] = category?.mainTitle ?? groups[idx - 1] })
 
   const onSelectDish = (dish) => {
     setSelectedDish(dish)
@@ -36,7 +39,7 @@ const Menu = ({ menu }) => {
                     <SectionInfo content={category.sectionInfo} />
                   )}
                   <ul className='flex flex-col gap-3'>
-                    {category.dishes?.map((dish) => (
+                    {category.dishes?.map((dish, dishIdx) => (
                       <Dish
                         key={dish.id}
                         id={dish.id}
@@ -47,6 +50,7 @@ const Menu = ({ menu }) => {
                         isVegan={dish.vegan}
                         spicy={dish.spicy}
                         image={dish.image}
+                        placement={{ section: category.title, group: groups[idx], position: dishIdx + 1 }}
                         onSelectImage={() => onSelectDish(dish)}
                       />
                     ))}
