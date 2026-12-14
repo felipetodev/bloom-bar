@@ -8,6 +8,7 @@ import '../styles/globals.css'
 function MyApp ({
   Component,
   pageProps,
+  router,
   canonical,
   isMobile,
   asPath
@@ -26,7 +27,7 @@ function MyApp ({
   }, [isCartaPath])
 
   return (
-    <SeoLayout canonical={canonical}>
+    <SeoLayout canonical={canonical} pathname={router.pathname}>
       {pageProps?.pageScripts
         ? (
           <Script

@@ -5,7 +5,7 @@ import CardImage from './menu/CardImage'
 import CardOutlined from './menu/CardOutlined'
 import { SectionInfo } from './menu/SectionInfo'
 import Divider from './menu/Divider'
-import FlowerIconSpacer from '../ui/FlowerIconSpacer'
+import FlowerIconSpacer, { FlowerIconSpacerSymbol } from '../ui/FlowerIconSpacer'
 import DishDialog from './DishDialog'
 import { getAnchorId } from './menu/CategoryNavItem'
 
@@ -25,6 +25,7 @@ const Menu = ({ menu }) => {
 
   return (
     <>
+      <FlowerIconSpacerSymbol />
       <main className='mt-14 mx-auto w-full max-w-[600px] md:max-w-[800px]'>
         {categories?.map((category, idx) => (
           <Fragment key={category?.id || idx}>

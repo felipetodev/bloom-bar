@@ -15,7 +15,6 @@ const Menu = ({ menuData, categoryNav, footer }) => {
   return (
     <>
       <Head>
-        <title>Bloom Nikkei Bar | Carta</title>
         <link rel='preload' href='/fonts/manrope/manrope-latin-wght-normal.woff2' as='font' type='font/woff2' crossOrigin='anonymous' />
       </Head>
       <div className='relative overflow-x-clip bg-bloom-softGray-100 font-manrope'>
@@ -27,6 +26,7 @@ const Menu = ({ menuData, categoryNav, footer }) => {
           bottomBar={<HorizontalCategoryNav categoryNav={categoryNav} />}
         />
         <div className='relative mx-auto max-w-[1200px] px-5 sm:px-10 md:px-14 pb-14 sm:pb-40 min-h-screen flow-root'>
+          <h1 className='sr-only'>Carta de Bloom Nikkei Bar</h1>
           <MenuComponent menu={menuData} />
         </div>
       </div>
