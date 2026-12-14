@@ -15,21 +15,21 @@
   "dependencies": {
     "@contentful/rich-text-react-renderer": "^16.3.0",
     "@headlessui/react": "2.2.10",
-    "clsx": "^1.2.1",
-    "contentful": "10.15.2",
-    "framer-motion": "^11.18.2",
+    "clsx": "^2.1.1",
+    "contentful": "11.12.10",
+    "framer-motion": "^15.0.2",
     "locomotive-scroll": "^4.1.4",
-    "next": "15.5.18",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-use-measure": "2.1.7",
     "snarkdown": "^2.0.0",
-    "swiper": "^12.1.2"
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
-    "autoprefixer": "10.4.13",
-    "postcss": "8.5.15",
-    "standard": "17.0.0",
+    "autoprefixer": "10.7.1",
+    "postcss": "8.5.35",
+    "standard": "17.1.2",
     "tailwindcss": "3.4.19"
   },
   "eslintConfig": {

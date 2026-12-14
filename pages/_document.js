@@ -4,7 +4,7 @@ export default function Document ({ __NEXT_DATA__: nextData }) {
   const isCartaPath = nextData?.page?.startsWith('/carta')
 
   return (
-    <Html lang='es'>
+    <Html lang='es' data-scroll-behavior='smooth'>
       <Head>
         <link rel='stylesheet' href='https://use.typekit.net/qwn6cbc.css' />
         <link rel='preconnect' href='https://fonts.googleapis.com' />
