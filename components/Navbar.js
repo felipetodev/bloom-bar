@@ -34,9 +34,17 @@ const Navbar = ({ navbarButton }) => {
                 </Button>
                 )
               : null}
-            <span ref={menuTriggerRef} className='cursor-pointer select-none' onClick={() => setIsOpen(!isOpen)}>
+            <button
+              ref={menuTriggerRef}
+              type='button'
+              aria-label='Abrir menú'
+              aria-haspopup='dialog'
+              aria-expanded={isOpen}
+              className='cursor-pointer select-none'
+              onClick={() => setIsOpen(!isOpen)}
+            >
               <MenuIcon isOpen={isOpen} className='select-none !w-8 sm:!w-[41px]' />
-            </span>
+            </button>
           </div>
         </div>
       </nav>

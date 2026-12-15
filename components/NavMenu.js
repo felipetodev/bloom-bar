@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import SignIcon from '../ui/SignIcon'
 import MenuIcon from '../ui/MenuIcon'
 import useMediaQuery from '../hooks/useMediaQuery'
 import useScrollLock from '../hooks/useScrollLock'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 const NAV_MENU = [
   {
@@ -30,15 +30,12 @@ const NAV_MENU = [
   }
 ]
 
-const tailwindMQ = '(max-width: 640px)'
-
-// framer-motion runs opacity through the Web Animations API and restores the inline style one frame late,
-// which flashes the overlay when the fade ends; an onUpdate handler keeps the animation on the JS driver
-const noop = () => {}
+const hoverMQ = '(hover: hover) and (pointer: fine)'
 
 const NavMenu = ({ setIsOpen, triggerRef }) => {
-  const isMobile = useMediaQuery(tailwindMQ)
-  const [transition, setTransition] = useState(null)
+  const canHover = useMediaQuery(hoverMQ)
+  const dialogRef = useRef(null)
+  const [highlight, setHighlight] = useState({ hovered: null, focused: null, input: null })
   // the close icon sits exactly where the burger that opened the menu is
   const [triggerRect] = useState(() => {
     const trigger = triggerRef?.current
@@ -48,16 +45,32 @@ const NavMenu = ({ setIsOpen, triggerRef }) => {
   useScrollLock()
 
   useEffect(() => {
+    const previous = document.activeElement
+    dialogRef.current?.focus({ preventScroll: true })
+    return () => previous?.focus?.({ preventScroll: true })
+  }, [])
+
+  useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setIsOpen(false)
+      if (event.key !== 'Tab' || !dialogRef.current) return
+
+      event.preventDefault()
+      const items = [...dialogRef.current.querySelectorAll('a[href], button')]
+      const index = items.indexOf(document.activeElement)
+      const next = event.shiftKey
+        ? (index <= 0 ? items.length - 1 : index - 1)
+        : (index + 1) % items.length
+      items[next].focus()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [setIsOpen])
 
-  // portaled to <body> so it covers every page layer (navbar, sticky category nav, scroll container)
   return createPortal(
     <motion.div
+      ref={dialogRef}
+      tabIndex={-1}
       role='dialog'
       aria-modal='true'
       aria-label='Menú'
@@ -65,8 +78,7 @@ const NavMenu = ({ setIsOpen, triggerRef }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      onUpdate={noop}
-      className='bg-bloom-black-100 fixed inset-0 z-[1000]'
+      className='bg-bloom-black-100 fixed inset-0 z-[1000] outline-none'
     >
       <button
         type='button'
@@ -77,28 +89,27 @@ const NavMenu = ({ setIsOpen, triggerRef }) => {
       >
         <MenuIcon isOpen className='w-full h-auto' />
       </button>
-      <ul className='text-bloom-softGray-100 flex flex-col gap-9 justify-center items-center h-full text-[40px] md:gap-8 md:text-[60px]'>
+      <ul className='text-bloom-softGray-100 flex flex-col justify-center items-center h-full text-[40px] md:text-[60px]'>
         {NAV_MENU.map((it) => {
           return (
             <li
               key={it.name}
-              className='relative'
-              onMouseEnter={() => setTransition(it.name)}
-              onMouseLeave={() => setTransition(null)}
+              onMouseEnter={() => {
+                if (canHover) setHighlight((current) => ({ ...current, hovered: it.name, input: 'pointer' }))
+              }}
+              onMouseLeave={() => setHighlight((current) => ({ ...current, hovered: null, input: 'pointer' }))}
+              onFocus={(event) => {
+                if (event.target.matches(':focus-visible')) setHighlight((current) => ({ ...current, focused: it.name, input: 'keyboard' }))
+              }}
+              onBlur={() => setHighlight((current) => current.focused === it.name ? { ...current, focused: null, input: 'keyboard' } : current)}
               onClick={() => setIsOpen(false)}
             >
-              <Link href={it.route}>
-                {it.name}
+              <Link href={it.route} className='block px-10 py-[18px] outline-none md:px-16 md:py-4'>
+                <span className='relative inline-block'>
+                  {it.name}
+                  <SignIcon isActive={highlight.hovered === it.name || highlight.focused === it.name} instant={highlight.input === 'keyboard'} />
+                </span>
               </Link>
-              <AnimatePresence>
-                {!isMobile && transition === it.name
-                  ? (
-                    <div key={it.name} className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -z-10 overflow-hidden'>
-                      <SignIcon />
-                    </div>
-                    )
-                  : null}
-              </AnimatePresence>
             </li>
           )
         })}
