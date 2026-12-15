@@ -24,7 +24,9 @@ const preloadImage = (url) => {
 
 const SpicyLevel = ({ level }) => (
   <span className='flex items-baseline' role='img' aria-label={`Nivel de picante ${level} de ${MAX_SPICY_LEVEL}`}>
-    {Array.from({ length: level }, (_, i) => <SpicyIcon key={i} className='size-4 sm:size-5' />)}
+    {Array.from({ length: MAX_SPICY_LEVEL }, (_, i) => (
+      <SpicyIcon key={i} className={`size-4 sm:size-5 ${i < level ? 'text-[#ED1C24]' : 'text-bloom-darkGreen-100/20'}`} />
+    ))}
   </span>
 )
 
