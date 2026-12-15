@@ -132,6 +132,18 @@ const MenuNavbar = ({ navbarButton, headerImage, contentClassName, actions, bott
         </nav>
         {bottomBar}
       </header>
+      <div
+        aria-hidden='true'
+        className={clsx(
+          'pointer-events-none fixed right-0 top-0 z-[60] w-[var(--scroll-lock-gap,0px)]',
+          TRANSITION,
+          isCompact && 'translate-y-[calc(var(--menu-band-collapse)*-1)]'
+        )}
+      >
+        <div className="h-[120px] sm:h-28 bg-bloom-peach-100 bg-[url('/textures/menu-speckle.png')]" />
+        {/* same height and color as the bottomBar (HorizontalCategoryNav), seen while an overlay fades in or out */}
+        {bottomBar ? <div className='h-14 bg-bloom-darkGreen-100' /> : null}
+      </div>
       <AnimatePresence>
         {isOpen && (
           <NavMenu setIsOpen={setIsOpen} triggerRef={menuTriggerRef} />

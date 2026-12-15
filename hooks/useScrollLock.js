@@ -14,11 +14,17 @@ const useScrollLock = () => {
     const { body, documentElement } = document
 
     if (locks === 0) {
-      previous = { overflow: body.style.overflow, paddingRight: documentElement.style.paddingRight }
+      previous = { overflow: body.style.overflow, paddingRight: body.style.paddingRight }
       const scrollbarWidth = window.innerWidth - documentElement.clientWidth
 
       body.style.overflow = 'hidden'
-      if (scrollbarWidth > 0) documentElement.style.paddingRight = `${scrollbarWidth}px`
+      // classic scrollbars only (Windows); overlay ones (macOS, touch) take no space
+      // the padding goes on body so the freed strip takes the page's own background, and --scroll-lock-gap lets
+      // full-bleed elements paint their part of it (MenuNavbar's band)
+      if (scrollbarWidth > 0) {
+        body.style.paddingRight = `${scrollbarWidth}px`
+        documentElement.style.setProperty('--scroll-lock-gap', `${scrollbarWidth}px`)
+      }
     }
     locks++
 
@@ -26,7 +32,8 @@ const useScrollLock = () => {
       locks--
       if (locks === 0 && previous) {
         body.style.overflow = previous.overflow
-        documentElement.style.paddingRight = previous.paddingRight
+        body.style.paddingRight = previous.paddingRight
+        documentElement.style.removeProperty('--scroll-lock-gap')
         previous = null
       }
     }
