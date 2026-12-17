@@ -14,10 +14,10 @@ const Navbar = ({ navbarButton }) => {
 
   return (
     <>
-      <nav className='px-5 sm:px-10 md:px-14 w-full z-[60] top-0 left-0 fixed py-2.5 bg-transparent bg-nav-gradient pointer-events-none'>
+      <header className='px-5 sm:px-10 md:px-14 w-full z-[60] top-0 left-0 fixed py-2.5 bg-transparent bg-nav-gradient pointer-events-none'>
         <div className='relative flex flex-wrap justify-between mx-auto items-start my-5 sm:my-10 md:my-[60px]'>
-          <Link href='/' className='relative flex items-center pointer-events-auto w-[30px] h-[65.12px] sm:w-auto sm:h-auto'>
-            <Image decoding='sync' loading='eager' priority src='/b-logo.svg' alt='Bloom Logo' width={41} height={89} />
+          <Link href='/' aria-label='Bloom Nikkei Bar, ir al inicio' className='relative flex items-center pointer-events-auto w-[30px] h-[65.12px] sm:w-auto sm:h-auto'>
+            <Image decoding='sync' loading='eager' priority src='/b-logo.svg' alt='' width={41} height={89} />
           </Link>
           <div className='relative flex md:order-2 items-center pointer-events-auto gap-[30px] sm:gap-[58px]'>
             {navbarButton?.link
@@ -28,9 +28,9 @@ const Navbar = ({ navbarButton }) => {
                   target='_blank'
                   type='link'
                   variant='nav'
-                  className='!px-[17px] !py-[6px] sm:!px-[42px] sm:!py-[5px] hover:bg-bloom-orange-100 hover:border-bloom-orange-100'
+                  className='uppercase !px-[17px] !py-[6px] sm:!px-[42px] sm:!py-[5px] hover:bg-bloom-orange-100 hover:border-bloom-orange-100'
                 >
-                  {navbarButton?.title?.toUpperCase()}
+                  {navbarButton?.title}
                 </Button>
                 )
               : null}
@@ -47,7 +47,7 @@ const Navbar = ({ navbarButton }) => {
             </button>
           </div>
         </div>
-      </nav>
+      </header>
       <AnimatePresence>
         {isOpen && (
           <NavMenu setIsOpen={setIsOpen} triggerRef={menuTriggerRef} />
