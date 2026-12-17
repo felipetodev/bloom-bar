@@ -35,10 +35,12 @@ const Home = ({ homePosts }) => {
   return (
     <>
       <Navbar navbarButton={navbarButton} />
-      <Hero video={video} image={image} />
-      <HomeExperience experiencePost={experiencePost} />
-      <HomeSectionTwo sectionTwoPost={sectionTwoPost} />
-      <Promotion hasFlower promotionSection={promotionSection} />
+      <main>
+        <Hero video={video} image={image} />
+        <HomeExperience experiencePost={experiencePost} />
+        <HomeSectionTwo sectionTwoPost={sectionTwoPost} />
+        <Promotion hasFlower promotionSection={promotionSection} />
+      </main>
       <Footer footer={footer} />
     </>
   )

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import { useRouter } from 'next/router'
 import SignIcon from '../ui/SignIcon'
 import MenuIcon from '../ui/MenuIcon'
 import useMediaQuery from '../hooks/useMediaQuery'
@@ -33,6 +34,7 @@ const NAV_MENU = [
 const hoverMQ = '(hover: hover) and (pointer: fine)'
 
 const NavMenu = ({ setIsOpen, triggerRef }) => {
+  const { pathname } = useRouter()
   const canHover = useMediaQuery(hoverMQ)
   const dialogRef = useRef(null)
   const [highlight, setHighlight] = useState({ hovered: null, focused: null, input: null })
@@ -89,31 +91,33 @@ const NavMenu = ({ setIsOpen, triggerRef }) => {
       >
         <MenuIcon isOpen className='w-full h-auto' />
       </button>
-      <ul className='text-bloom-softGray-100 flex flex-col justify-center items-center h-full text-[40px] md:text-[60px]'>
-        {NAV_MENU.map((it) => {
-          return (
-            <li
-              key={it.name}
-              onMouseEnter={() => {
-                if (canHover) setHighlight((current) => ({ ...current, hovered: it.name, input: 'pointer' }))
-              }}
-              onMouseLeave={() => setHighlight((current) => ({ ...current, hovered: null, input: 'pointer' }))}
-              onFocus={(event) => {
-                if (event.target.matches(':focus-visible')) setHighlight((current) => ({ ...current, focused: it.name, input: 'keyboard' }))
-              }}
-              onBlur={() => setHighlight((current) => current.focused === it.name ? { ...current, focused: null, input: 'keyboard' } : current)}
-              onClick={() => setIsOpen(false)}
-            >
-              <Link href={it.route} className='block px-10 py-[18px] outline-none md:px-16 md:py-4'>
-                <span className='relative inline-block'>
-                  {it.name}
-                  <SignIcon isActive={highlight.hovered === it.name || highlight.focused === it.name} instant={highlight.input === 'keyboard'} />
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+      <nav aria-label='Principal' className='h-full'>
+        <ul className='text-bloom-softGray-100 flex flex-col justify-center items-center h-full text-[40px] md:text-[60px]'>
+          {NAV_MENU.map((it) => {
+            return (
+              <li
+                key={it.name}
+                onMouseEnter={() => {
+                  if (canHover) setHighlight((current) => ({ ...current, hovered: it.name, input: 'pointer' }))
+                }}
+                onMouseLeave={() => setHighlight((current) => ({ ...current, hovered: null, input: 'pointer' }))}
+                onFocus={(event) => {
+                  if (event.target.matches(':focus-visible')) setHighlight((current) => ({ ...current, focused: it.name, input: 'keyboard' }))
+                }}
+                onBlur={() => setHighlight((current) => current.focused === it.name ? { ...current, focused: null, input: 'keyboard' } : current)}
+                onClick={() => setIsOpen(false)}
+              >
+                <Link href={it.route} aria-current={pathname === it.route ? 'page' : undefined} className='block px-10 py-[18px] outline-none md:px-16 md:py-4'>
+                  <span className='relative inline-block'>
+                    {it.name}
+                    <SignIcon isActive={highlight.hovered === it.name || highlight.focused === it.name} instant={highlight.input === 'keyboard'} />
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
     </motion.div>,
     document.body
   )

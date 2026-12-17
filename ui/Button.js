@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import clsx from 'clsx'
 
 const Button = ({ type = 'button', children, variant = 'primary', className, ...props }) => {
@@ -13,10 +14,13 @@ const Button = ({ type = 'button', children, variant = 'primary', className, ...
   )
 
   if (type === 'link') {
+    // internal routes go through the Next router; anything else is a plain anchor
+    const Anchor = props.href?.startsWith('/') ? Link : 'a'
+
     return (
-      <a className={styles} {...props}>
+      <Anchor className={styles} {...props}>
         {children}
-      </a>
+      </Anchor>
     )
   }
 

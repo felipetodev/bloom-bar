@@ -9,13 +9,13 @@ const HomeExperience = ({ experiencePost }) => {
         <p className='text-lg max-w-bloom font-abel leading-[25px] sm:leading-[35px] sm:text-xl'>
           {experiencePost?.descriptionFirstSection}
         </p>
-        <span className='text-bloom-softGray-100 mx-auto'>
-          <Image unoptimized src='/bien-flama-gris.gif' alt='flame icon' width={16} height={21} />
+        <span aria-hidden='true' className='text-bloom-softGray-100 mx-auto'>
+          <Image unoptimized src='/bien-flama-gris.gif' alt='' width={16} height={21} />
           {/* <FlameIcon /> */}
         </span>
       </div>
-      <div data-scroll data-scroll-speed='3' className='absolute top-20 -left-24 md:-left-8 blur-sm select-none pointer-events-none'>
-        <img src='/plant.svg' alt='bloom plant' />
+      <div aria-hidden='true' data-scroll data-scroll-speed='3' className='absolute top-20 -left-24 md:-left-8 blur-sm select-none pointer-events-none'>
+        <img src='/plant.svg' alt='' />
       </div>
     </section>
   )
