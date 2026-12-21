@@ -27,6 +27,12 @@ module.exports = {
   async redirects () {
     return [
       {
+        // "/index" renders the home page as a duplicate URL; send it to the canonical "/"
+        source: '/index',
+        destination: '/',
+        permanent: true
+      },
+      {
         source: '/carta/:slug',
         destination: '/carta',
         permanent: true
