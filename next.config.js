@@ -27,6 +27,11 @@ module.exports = {
   async redirects () {
     return [
       {
+        source: '/index',
+        destination: '/',
+        permanent: true
+      },
+      {
         source: '/carta/:slug',
         destination: '/carta',
         permanent: true
