@@ -15,8 +15,14 @@ const SeoLayout = ({ children, canonical, pathname }) => {
     description: META.description,
     url: siteUrl,
     image: imageUrl,
-    servesCuisine: 'Nikkei',
-    address: { '@type': 'PostalAddress', ...META.address }
+    telephone: META.telephone,
+    servesCuisine: META.cuisines,
+    menu: new URL('/carta', canonical).href,
+    acceptsReservations: META.reservations,
+    currenciesAccepted: 'CLP',
+    address: { '@type': 'PostalAddress', ...META.address },
+    geo: { '@type': 'GeoCoordinates', ...META.geo },
+    sameAs: [META.instagram]
   }
 
   return (
