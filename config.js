@@ -9,6 +9,11 @@ export const META = {
   image: { src: '/opengraph-bloom.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'Bloom Nikkei Bar: experiencia robata nikkei en la Quinta Costa' },
   locale: 'es_CL',
   address: { streetAddress: 'Av. Borgoño 15480', addressLocality: 'Reñaca', addressRegion: 'Valparaíso', addressCountry: 'CL' },
+  geo: { latitude: -32.9639444, longitude: -71.5461944 },
+  telephone: '+56953031387',
+  instagram: 'https://www.instagram.com/bloom_barcl',
+  reservations: 'https://bloombar.meitre.com/',
+  cuisines: ['Nikkei', 'Sushi', 'Japonesa', 'Peruana'],
   url: 'https://www.bloomnikkeibar.cl'
 }
 
